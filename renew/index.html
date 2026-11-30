@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renew Your Leadership — Guided Visualization</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Companion audio for Renew Your Leadership by Kent Osborne and Tori Osborne.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3BFAE'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-weight='900' font-size='44' fill='%231E231F'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,900,0..100&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1E231F; --ink-soft:#4A524B; --cream:#F5F4EA; --paper:#EBEADC;
+    --sage:#B3BFAE; --sage-deep:#9DAB97; --lime:#EEF788;
+    --serif:"Fraunces", Georgia, serif; --sans:"Work Sans", system-ui, sans-serif;
+    --pad:clamp(20px,4vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 24;-webkit-font-smoothing:antialiased;line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+  strong{font-weight:900;font-variation-settings:"opsz" 144,"SOFT" 100}
+  a{color:inherit}
+  .label{font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.13em;font-size:13px}
+  header{padding:22px var(--pad)}
+  header a{text-decoration:none}
+  main{flex:1;padding:clamp(40px,8vw,110px) var(--pad) clamp(64px,9vw,120px)}
+  .wrap{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+  .cover{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:2px 6px 6px 2px;box-shadow:0 26px 44px -20px rgba(30,35,31,.55)}
+  .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--ink)}
+  h1{font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0;letter-spacing:-.025em;line-height:1.05;font-size:clamp(40px,5.4vw,76px)}
+  .intro{font-size:clamp(19px,1.6vw,22px);margin-top:24px;max-width:36ch}
+  .tips{list-style:none;margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+  .tips li{background:var(--lime);border-radius:99px;padding:7px 14px;font-size:12px}
+  .tracks{list-style:none;margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--ink)}
+  .track{padding:24px 0;border-bottom:1px solid var(--ink)}
+  .track .row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+  .track h2{font-weight:900;font-variation-settings:"opsz" 144,"SOFT" 100;font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.15}
+  .track .len{color:var(--ink-soft);white-space:nowrap}
+  .track p{font-size:17px;margin:-4px 0 14px}
+  audio{width:100%;display:block;border-radius:99px}
+  .soon{font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper);border-radius:99px;padding:14px 20px}
+  footer{padding:24px var(--pad);border-top:1px solid rgba(30,35,31,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{text-decoration:none}
+  @media (max-width:760px){
+    .wrap{grid-template-columns:1fr}
+    .cover{max-width:200px}
+  }
+</style>
+</head>
+<body>
+
+<header><a class="label" href="/">Evocative Leadership</a></header>
+
+<main>
+  <div class="wrap">
+    <img class="cover" src="/covers/renew-your-leadership.jpg" width="596" height="896" alt="Renew Your Leadership: The power and practice of a personal offsite, by Kent Osborne and Tori Osborne">
+
+    <div>
+      <div class="eyebrow label">Renew Your Leadership · Companion audio</div>
+      <h1>Your guided <strong>visualization.</strong></h1>
+      <p class="intro">These recordings accompany the visualization in Renew Your Leadership. Find a quiet place, settle in, and press play when you’re ready.</p>
+      <ul class="tips label">
+        <li>Use headphones</li>
+        <li>Find a quiet space</li>
+        <li>Sit comfortably</li>
+      </ul>
+
+      <!-- To add a recording: put the .mp3 in /renew/audio/ and replace the "soon" div with:
+           <audio controls preload="none" src="audio/FILENAME.mp3"></audio> -->
+      <ol class="tracks">
+        <li class="track">
+          <div class="row"><h2>[Recording 1 title]</h2><span class="len label">[length]</span></div>
+          <div class="soon">Recording coming soon</div>
+        </li>
+        <li class="track">
+          <div class="row"><h2>[Recording 2 title]</h2><span class="len label">[length]</span></div>
+          <div class="soon">Recording coming soon</div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</main>
+
+<footer class="label">
+  <span>© <span id="yr">2026</span> Evocative Leadership</span>
+  <a href="/">evocativeleadership.ca</a>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
