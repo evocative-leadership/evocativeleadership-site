@@ -83,11 +83,12 @@
       <div class="soon-box">
         <div class="label soon-tag">Coming soon</div>
         <p>The guided visualization recordings are on their way. Leave your email and we’ll let you know the moment they’re ready.</p>
-        <form class="notify" data-endpoint="" novalidate>
+        <form class="notify" data-endpoint="https://formspree.io/f/xrpqwajy" novalidate>
           <div class="notify-row">
             <label class="sr-only" for="notify-email">Email address</label>
             <input id="notify-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
             <input type="hidden" name="list" value="Renew audio recordings">
+            <input type="hidden" name="_subject" value="Notify me: Renew audio recordings">
             <button class="btn label" type="submit">Notify me</button>
           </div>
           <p class="notify-msg" role="status" aria-live="polite"></p>

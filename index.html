@@ -201,6 +201,15 @@
   .contact .btn{margin-top:clamp(32px,4vw,52px);font-size:15px}
   .contact .email{margin-top:18px;font-size:clamp(18px,1.6vw,21px)}
 
+  .contact-form{max-width:640px;margin:clamp(32px,4vw,52px) auto 0;text-align:left;display:flex;flex-direction:column;gap:16px}
+  .contact-form label{display:flex;flex-direction:column;gap:8px;flex:1}
+  .contact-form .label{font-size:12px}
+  .cf-row{display:flex;gap:16px}
+  .contact-form input,.contact-form textarea{font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--ink);border-radius:12px;background:var(--cream);color:var(--ink);width:100%;resize:vertical}
+  .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--ink);outline-offset:2px}
+  .contact-form .btn{align-self:center;margin-top:8px}
+  .cf-msg{text-align:center;font-size:18px;min-height:1.4em}
+  .contact .email a{text-decoration:underline}
   footer{background:var(--ink);color:var(--on-dark-soft)}
   footer .in{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1440px;margin:0 auto}
   footer a{text-decoration:none}
@@ -216,6 +225,7 @@
     .card .format{margin-top:20px}
     .people{grid-template-columns:1fr}
     .svc-head{grid-template-columns:1fr}
+    .cf-row{flex-direction:column}
     .quotes{grid-template-columns:1fr}
     .card .q{min-height:0;margin-top:20px}
     .card h3{margin-top:22px}
@@ -329,12 +339,13 @@
             <h3 class="sr-only">Renew Your Leadership</h3>
             <div class="tag label">The questions you ask yourself</div>
             <p class="desc">A practical guide to the personal offsite: one hour, once a quarter, to step away from your role, think honestly about how you lead and live, and picture the future you want.</p>
-            <form class="notify" data-endpoint="" novalidate>
+            <form class="notify" data-endpoint="https://formspree.io/f/xrpqwajy" novalidate>
                 <div class="notify-label label">Coming soon — get notified</div>
                 <div class="notify-row">
                   <label class="sr-only" for="notify-email">Email address</label>
                   <input id="notify-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
-                  <input type="hidden" name="book" value="Renew Your Leadership">
+                  <input type="hidden" name="list" value="Renew Your Leadership (book)">
+                <input type="hidden" name="_subject" value="Notify me: Renew Your Leadership book">
                   <button class="btn sage label" type="submit">Notify me</button>
                 </div>
                 <p class="notify-msg" role="status" aria-live="polite"></p>
@@ -479,8 +490,18 @@
     <div class="wrap">
       <p class="kicker display reveal">The best conversations start with a <strong>good question.</strong></p>
       <p class="wordmark heavy reveal">Let’s talk.</p>
-      <a class="btn label reveal" href="mailto:hello@evocativeleadership.ca">Get in touch</a>
-      <p class="email reveal">hello@evocativeleadership.ca</p>
+      <form class="contact-form reveal" data-endpoint="https://formspree.io/f/xrpqwajy" novalidate>
+        <input type="hidden" name="_subject" value="Website enquiry: Evocative Leadership">
+        <input type="hidden" name="list" value="Contact form">
+        <div class="cf-row">
+          <label><span class="label">Name</span><input type="text" name="name" autocomplete="name" required></label>
+          <label><span class="label">Email</span><input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label><span class="label">How can we help?</span><textarea name="message" rows="4" required></textarea></label>
+        <button class="btn label" type="submit">Send</button>
+        <p class="cf-msg" role="status" aria-live="polite"></p>
+      </form>
+      <p class="email reveal">Or email <a href="mailto:hello@evocativeleadership.ca">hello@evocativeleadership.ca</a></p>
     </div>
   </section>
 
@@ -500,6 +521,22 @@
   btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu';});
   links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');btn.setAttribute('aria-expanded',false);btn.textContent='Menu';}));
   // Book buttons: point href at the book's store page when it's available; external links open in a new tab
+  // Contact form → Formspree
+  document.querySelectorAll('form.contact-form').forEach(f=>{
+    const msg=f.querySelector('.cf-msg');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const bad=[...f.querySelectorAll('[required]')].find(i=>!i.checkValidity());
+      if(bad){msg.textContent=bad.type==='email'?'Please enter a valid email address.':'Please fill in every field.';bad.focus();return;}
+      const btn=f.querySelector('button');btn.disabled=true;btn.textContent='Sending…';
+      try{
+        const r=await fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+        if(!r.ok) throw 0;
+        f.querySelectorAll('label,.cf-row,button').forEach(el=>el.remove());
+        msg.textContent='Thank you. We’ll be in touch soon.';
+      }catch(_){btn.disabled=false;btn.textContent='Send';msg.innerHTML='Something went wrong. Please email <a href="mailto:hello@evocativeleadership.ca">hello@evocativeleadership.ca</a> instead.';}
+    });
+  });
   // Notify-me form. At launch, set data-endpoint on the form to the email service's form URL
   // (e.g. Formspree, MailerLite, Kit). Until then it falls back to an email to the inbox below.
   document.querySelectorAll('form.notify').forEach(f=>{
