@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evocative Leadership</title>
+<meta name="description" content="Get better at coaching competent people. Get better at coaching yourself. Workshops, executive coaching and books from Evocative Leadership.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3BFAE'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-weight='900' font-size='44' fill='%231E231F'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300;9..144,900,0..100&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Type system: two serif weights (Fraunces 300 + 900) and one sans for labels. No italics. */
+  :root{
+    --ink:#1E231F;
+    --ink-soft:#4A524B;
+    --cream:#F5F4EA;
+    --paper:#EBEADC;
+    --sage:#B3BFAE;
+    --sage-deep:#9DAB97;
+    --lime:#EEF788;          /* accent only: buttons, rules, markers, one feature band */
+    --on-dark:#F1EFE2;
+    --on-dark-soft:#C9CCBF;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"Work Sans", system-ui, -apple-system, sans-serif;
+    --pad:clamp(20px, 4vw, 56px);
+    --max:1240px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{overflow-x:hidden;background:var(--cream);color:var(--ink);font-family:var(--serif);font-weight:300;font-variation-settings:"opsz" 24,"SOFT" 0;-webkit-font-smoothing:antialiased;line-height:1.55}
+  a{color:inherit}
+  strong,b{font-weight:900;font-variation-settings:"opsz" 144,"SOFT" 100}
+  ::selection{background:var(--lime);color:var(--ink)}
+
+  /* ---------- type roles ---------- */
+  .display{font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0;letter-spacing:-.025em;line-height:1.08}
+  .heavy{font-weight:900;font-variation-settings:"opsz" 144,"SOFT" 100;letter-spacing:-.03em;line-height:.98}
+  .label{font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.13em;font-size:13px}
+  .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--lime)}
+  .on-light .eyebrow::before{background:var(--ink)}
+
+  /* ---------- nav ---------- */
+  header{position:sticky;top:0;z-index:20;background:var(--sage);transition:box-shadow .3s}
+  header.scrolled{box-shadow:0 1px 0 rgba(30,35,31,.2)}
+  .nav{max-width:1440px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+  .nav a{text-decoration:none}
+  .nav-links{display:flex;gap:clamp(14px,1.8vw,30px);list-style:none}
+  .nav-links a{position:relative;padding-bottom:4px}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime);transition:width .3s}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer}
+
+  /* ---------- shared ---------- */
+  section{padding:clamp(72px,11vw,150px) var(--pad)}
+  .wrap{max-width:var(--max);margin:0 auto}
+  .btn{display:inline-block;text-decoration:none;padding:20px 40px;border-radius:12px;background:var(--lime);color:var(--ink);transition:transform .25s,box-shadow .25s,background .25s;border:0;cursor:pointer}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(30,35,31,.5)}
+  .btn.dark{background:var(--ink);color:var(--on-dark)}
+  .btn.dark:hover{background:#000}
+  .btn.sage{background:var(--sage);color:var(--ink)}
+  .btn.sage:hover{background:var(--sage-deep)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  .dash-list{list-style:none;margin-top:14px;border-top:1px solid currentColor}
+  .dash-list li{display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-bottom:1px solid currentColor;font-size:clamp(19px,1.6vw,22px);line-height:1.4}
+  .dash-list li::before{content:"";width:18px;height:2px;background:var(--ink);margin-top:.75em}
+
+  /* ---------- hero ---------- */
+  .hero{background:var(--sage);min-height:calc(100vh - 76px);display:flex;flex-direction:column;justify-content:center;text-align:center;padding-top:clamp(40px,7vw,90px);padding-bottom:clamp(60px,8vw,110px)}
+  .hero .kicker{display:block;font-size:clamp(28px,4.2vw,64px);max-width:none;text-wrap:balance;margin:0 auto}
+  .hero .kicker .ln{display:block;text-wrap:balance}
+  .hero .kicker .ln + .ln{margin-top:.15em}
+  .hero .wordmark{display:block;color:var(--lime);letter-spacing:-.012em;font-size:clamp(40px,8.2vw,150px);margin:clamp(24px,3.5vw,48px) auto 0;text-wrap:balance}
+  .hero .sub{font-size:clamp(19px,1.8vw,24px);max-width:40ch;margin:clamp(28px,3.5vw,44px) auto 0}
+  .hero .btn{margin-top:clamp(36px,4.5vw,60px)}
+
+  /* ---------- approach ---------- */
+  .approach{background:var(--ink);color:var(--on-dark)}
+  .approach .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,110px);align-items:start}
+  .approach h2{font-size:clamp(38px,5vw,72px)}
+  .approach p{font-size:clamp(19px,1.6vw,23px);line-height:1.6;color:var(--on-dark-soft)}
+  .approach p + p{margin-top:1.2em}
+  .approach .pull{margin-top:2em;padding-top:1.4em;border-top:2px solid var(--lime);font-size:clamp(22px,2vw,28px);line-height:1.45;color:var(--on-dark)}
+
+  /* ---------- services ---------- */
+  .services h2{font-size:clamp(40px,6vw,92px)}
+  .svc-intro{text-align:center}
+  .svc-intro .eyebrow{justify-content:center}
+  .svc-intro .eyebrow::after{content:"";width:34px;height:2px;background:var(--ink)}
+  .svc-intro h2{max-width:18ch;margin:0 auto;text-wrap:balance}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--ink)}
+  .card{position:relative;padding:36px clamp(20px,2.4vw,36px) 40px;border-right:1px solid var(--ink);display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;align-content:start;text-decoration:none}
+  .card > *{justify-self:start}
+  .card::before{content:"";position:absolute;top:-1px;left:0;right:0;height:4px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+  .card:hover::before{transform:scaleX(1)}
+  .card:first-child{padding-left:0}
+  .card:last-child{border-right:0;padding-right:0}
+  .card .q{font-size:clamp(30px,2.9vw,44px);line-height:1.05;margin-top:34px;min-height:2.1em}
+  .card h3{font-size:clamp(20px,1.6vw,23px);line-height:1.15;margin-top:30px;padding-top:22px;position:relative}
+  .card h3::before{content:"";position:absolute;top:0;left:0;width:40px;height:2px;background:var(--ink)}
+  .card .format{margin-top:8px;color:var(--ink-soft)}
+  .card > p:not(.q){font-size:18px;margin-top:16px}
+  .card .more{margin-top:28px;align-self:end;display:inline-flex;gap:10px;align-items:center}
+  .card .more span{transition:transform .3s}
+  .card:hover .more span{transform:translateX(6px)}
+
+  .svc-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+  .svc-head h2{max-width:none}
+  .svc-head p{font-size:clamp(18px,1.5vw,21px)}
+  .tag{display:inline-block;background:var(--lime);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:11px}
+  .books .tag{background:var(--ink);color:var(--on-dark);margin-bottom:16px}
+  .companion{display:inline-block;margin-top:22px;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px}
+  /* ---------- offering detail ---------- */
+  .offer .grid,.coaching .grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,7vw,110px)}
+  .offer h2,.coaching h2{font-size:clamp(40px,5.4vw,80px)}
+  .pills{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+  .pills span{background:var(--lime);color:var(--ink);border-radius:99px;padding:8px 15px}
+  .lede{font-size:clamp(24px,2.3vw,34px);line-height:1.3;letter-spacing:-.01em;font-variation-settings:"opsz" 72}
+  .body p{font-size:clamp(18px,1.5vw,21px)}
+  .body p + p, .body .lede + p{margin-top:1.1em}
+  .youll{margin-top:44px}
+  .body .closer{margin-top:36px;font-size:clamp(20px,1.8vw,25px);line-height:1.45}
+
+  .seminar{background:var(--paper)}
+  .renew{background:var(--sage)}
+  .body .stack{margin-top:40px;font-size:clamp(23px,2.3vw,32px);line-height:1.3;letter-spacing:-.01em}
+  .stack span{display:block}
+
+  /* ---------- coaching ---------- */
+  .coaching{background:var(--ink);color:var(--on-dark)}
+  .coaching .lede{color:var(--on-dark)}
+  .perhaps{list-style:none;margin:36px 0;border-left:2px solid var(--lime);padding-left:28px}
+  .perhaps li{font-size:clamp(20px,1.9vw,27px);line-height:1.35;padding:6px 0;color:var(--on-dark)}
+  .coaching p{font-size:clamp(18px,1.5vw,21px);color:var(--on-dark-soft);margin-top:1.1em}
+  .coaching .finale{margin-top:40px;font-size:clamp(23px,2.2vw,31px);color:var(--on-dark);line-height:1.35}
+
+  .notify{width:100%;position:relative}
+  .notify-label{color:var(--ink-soft);margin-bottom:10px}
+  .notify-row{display:flex;gap:8px;width:100%}
+  .notify input[type=email]{flex:1 1 auto;width:100%;min-width:0;font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--ink);border-radius:12px;background:var(--cream);color:var(--ink)}
+  .notify input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
+  .title .notify .btn{margin-top:0;padding:16px 22px;flex:none}
+  .notify-msg{position:absolute;left:0;right:0;top:100%;font-size:16px;margin-top:10px}
+  /* ---------- testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(32px,4vw,64px)}
+  .quote{border-top:1px solid var(--ink);padding-top:10px;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}
+  .quote figcaption{align-self:start}
+  .quote .mark{display:block;font-size:110px;line-height:.9;height:62px;color:var(--sage-deep)}
+  .quote blockquote{font-size:clamp(20px,1.7vw,24px);line-height:1.35;letter-spacing:-.01em;font-variation-settings:"opsz" 72}
+  .quote figcaption{margin-top:24px;display:flex;flex-direction:column;gap:6px}
+  .quote figcaption .name{font-size:20px;letter-spacing:-.01em}
+  .quote figcaption .label{color:var(--ink-soft);line-height:1.5}
+  .cta{margin-top:40px}
+  .coaching .placeholder{color:var(--ink)}
+  /* ---------- books (the one lime band) ---------- */
+  .books{background:var(--lime)}
+  .books .head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap}
+  .books h2{font-size:clamp(40px,6vw,92px);max-width:12ch}
+  .books .head p{max-width:34ch;font-size:clamp(18px,1.5vw,21px)}
+  .titles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);margin-top:clamp(56px,7vw,96px)}
+  .title{display:grid;grid-template-columns:clamp(200px,18vw,250px) 1fr;gap:clamp(24px,3vw,40px);align-items:stretch}
+  .title .cover{width:100%}
+  .buy{align-self:start}
+  .info{padding-top:4px;display:flex;flex-direction:column;align-items:flex-start}
+  .title .info > .btn,.title .info > .notify{margin-top:auto}
+  .info > p.desc{margin-bottom:24px}
+  .cover{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:2px 6px 6px 2px;box-shadow:0 22px 40px -18px rgba(30,35,31,.55);transition:transform .4s}
+  .title:hover .cover{transform:translateY(-6px) rotate(-1.5deg)}
+  .title h3{font-size:clamp(26px,2.3vw,34px);line-height:1.05}
+  .title .subtitle{font-size:clamp(18px,1.5vw,21px);margin-top:8px}
+  .title p.desc{font-size:clamp(18px,1.5vw,21px);margin-top:0}
+  .title p.desc + p.desc{margin-top:14px}
+  .title p.punch{font-size:clamp(18px,1.5vw,21px);line-height:1.35}
+  mark{background:var(--ink);color:var(--lime);padding:1px 6px;border-radius:3px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .title .status{margin-top:22px;color:var(--ink-soft)}
+  .title .btn{margin-top:0;padding:16px 26px}
+
+  /* ---------- about ---------- */
+  .about h2{font-size:clamp(40px,6vw,92px)}
+  .people{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:8px}
+  .person{border-top:1px solid var(--ink);padding-top:28px}
+  .who{display:flex;align-items:center;gap:20px}
+  img.portrait{object-fit:cover;background:none;height:auto}
+  .portrait{flex:none;width:clamp(104px,9vw,128px);aspect-ratio:1;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-size:10px;background-image:repeating-linear-gradient(135deg,transparent 0 9px,rgba(30,35,31,.06) 9px 10px)}
+  .person h3{font-size:clamp(26px,2.4vw,34px)}
+  .person .label{margin-top:8px;color:var(--ink-soft)}
+
+  .person p{font-size:19px;margin-top:18px}
+  .hl{background:var(--lime);padding:2px 6px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .placeholder{background:var(--lime);padding:1px 6px;border-radius:3px}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--sage);text-align:center}
+  .contact .kicker{font-size:clamp(30px,4.2vw,62px);max-width:20ch;margin:0 auto}
+  .contact .wordmark{font-size:clamp(46px,9vw,150px);margin-top:clamp(20px,3vw,36px)}
+  .contact .btn{margin-top:clamp(32px,4vw,52px);font-size:15px}
+  .contact .email{margin-top:18px;font-size:clamp(18px,1.6vw,21px)}
+
+  footer{background:var(--ink);color:var(--on-dark-soft)}
+  footer .in{padding:26px var(--pad);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;max-width:1440px;margin:0 auto}
+  footer a{text-decoration:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .titles{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .approach .grid,.offer .grid,.coaching .grid{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .card,.card:first-child,.card:last-child{padding:32px 0 36px;border-right:0;border-bottom:1px solid var(--ink)}
+    .card .format{margin-top:20px}
+    .people{grid-template-columns:1fr}
+    .svc-head{grid-template-columns:1fr}
+    .quotes{grid-template-columns:1fr}
+    .card .q{min-height:0;margin-top:20px}
+    .card h3{margin-top:22px}
+  }
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--sage);padding:6px var(--pad) 20px;box-shadow:0 1px 0 rgba(30,35,31,.2)}
+    .nav-links.open{display:flex}
+    .nav-links li{border-top:1px solid rgba(30,35,31,.15)}
+    .nav-links a{display:block;padding:16px 0}
+  }
+  @media (max-width:760px){
+    .brand{font-size:12px}
+    .hero .wordmark{white-space:normal;line-height:.92;font-size:16vw}
+    .title{grid-template-columns:150px 1fr}
+    .books .tag{border-radius:12px;padding:7px 12px;line-height:1.55;text-wrap:balance;letter-spacing:.1em;text-align:center;align-self:stretch}
+    .notify-row{flex-direction:column}
+    .title .notify .btn{align-self:flex-start}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="brand label">Evocative Leadership</a>
+    <button class="menu-btn label" aria-expanded="false" aria-controls="links">Menu</button>
+    <ul class="nav-links" id="links">
+      <li><a class="label" href="#services">Workshops</a></li>
+      <li><a class="label" href="#coaching">Coaching</a></li>
+      <li><a class="label" href="#books">Books</a></li>
+      <li><a class="label" href="#about">About</a></li>
+      <li><a class="label" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>
+      <span class="kicker display reveal"><span class="ln">Get better at coaching <strong>competent people.</strong></span><span class="ln">Get better at coaching <strong>yourself.</strong></span></span>
+      <span class="wordmark heavy reveal">Evocative Leadership.</span>
+    </h1>
+    <div class="reveal"><a class="btn label" href="#services">Learn more</a></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services on-light" id="services">
+    <div class="wrap">
+      <div class="svc-intro">
+        <div class="eyebrow label reveal">Workshops &amp; coaching</div>
+        <h2 class="display reveal">Three ways to <strong>grow</strong> your leadership.</h2>
+      </div>
+      <div class="cards">
+        <a class="card reveal" href="#seminar">
+          <span class="label">01</span>
+          <p class="q display">The questions you ask <strong>others.</strong></p>
+          <h3 class="heavy">The Coaching Competent People Seminar</h3>
+          <span class="format label">One day · In person</span>
+          <p>Acquire conversational tools that will help you get better performance out of people who don’t need coaching to meet a standard.</p>
+          <span class="more label">Explore <span>→</span></span>
+        </a>
+        <a class="card reveal" href="#renew">
+          <span class="label">02</span>
+          <p class="q display">The questions you ask <strong>yourself.</strong></p>
+          <h3 class="heavy">The Personal Offsite</h3>
+          <span class="format label">Half day · In person</span>
+          <p>Acquire a blueprint that will help you consistently review and refine your personal performance.</p>
+          <span class="more label">Explore <span>→</span></span>
+        </a>
+        <a class="card reveal" href="#coaching">
+          <span class="label">03</span>
+          <p class="q display">The questions we ask <strong>you.</strong></p>
+          <h3 class="heavy">Executive Coaching</h3>
+          <span class="format label">One-to-one</span>
+          <p>Access a partnership that will help you get through your toughest challenges and get to your full potential as a leader.</p>
+          <span class="more label">Explore <span>→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKS -->
+  <section class="books on-light" id="books">
+    <div class="wrap">
+      <div class="head">
+        <div class="reveal">
+          <div class="eyebrow label">The books</div>
+          <h2 class="display">Take your thinking <strong>with you.</strong></h2>
+        </div>
+      </div>
+      <div class="titles">
+        <article class="title reveal">
+          <div class="buy">
+            <img class="cover" src="covers/evocative-leadership.jpg" width="1043" height="1564" alt="Evocative Leadership: An Executive Guide to Coaching Competent People, by Kent Osborne — book cover">
+          </div>
+          <div class="info">
+            <h3 class="sr-only">Evocative Leadership</h3>
+            <div class="tag label">The questions you ask others</div>
+            <p class="desc">An executive guide to coaching competent people: how to balance the expertise you offer with an equally developed ability to help others find insights within.</p>
+            <a class="btn sage label" href="#" data-book="evocative-leadership">Buy now</a>
+          </div>
+        </article>
+        <article class="title reveal">
+          <div class="buy">
+            <img class="cover" src="covers/renew-your-leadership.jpg" width="596" height="896" alt="Renew Your Leadership: The power and practice of a personal offsite, by Kent Osborne and Tori Osborne — book cover">
+          </div>
+          <div class="info">
+            <h3 class="sr-only">Renew Your Leadership</h3>
+            <div class="tag label">The questions you ask yourself</div>
+            <p class="desc">A practical guide to the personal offsite: one hour, once a quarter, to step away from your role, think honestly about how you lead and live, and picture the future you want.</p>
+            <form class="notify" data-endpoint="" novalidate>
+                <div class="notify-label label">Coming soon — get notified</div>
+                <div class="notify-row">
+                  <label class="sr-only" for="notify-email">Email address</label>
+                  <input id="notify-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+                  <input type="hidden" name="book" value="Renew Your Leadership">
+                  <button class="btn sage label" type="submit">Notify me</button>
+                </div>
+                <p class="notify-msg" role="status" aria-live="polite"></p>
+              </form>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEMINAR -->
+  <section class="offer seminar on-light" id="seminar">
+    <div class="wrap grid">
+      <div class="reveal">
+        <div class="eyebrow label">01 — The questions you ask others</div>
+        <h2 class="heavy">Coaching Competent People.</h2>
+        <div class="pills label"><span>One day</span><span>In person</span></div>
+        <a class="companion label" href="#books">Companion book: Evocative Leadership →</a>
+      </div>
+      <div class="body reveal">
+        <p class="lede">Your direct reports are talented, experienced, and capable. They don’t always need your advice.</p>
+        <p>Sometimes, what they need most is an opportunity to think more deeply about what they’re capable of achieving—and what it will take to get there. That’s the opportunity at the heart of Evocative Leadership.</p>
+        <div class="youll label">In this one-day learning experience, you’ll</div>
+        <ul class="dash-list">
+          <li>understand why imaginative thinking is the key to peak performance</li>
+          <li>create beliefs that will enable you to evoke excellence in others</li>
+          <li>learn the three-question framework at the heart of masterful coaching</li>
+          <li>acquire advanced conversational tools for helping others think deeply</li>
+        </ul>
+        <p class="closer">Most important, you’ll leave with <strong>knowledge and skill you can put to work immediately.</strong></p>
+        <a class="btn dark label cta" href="#contact">Bring the seminar to your team</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENEW -->
+  <section class="offer renew on-light" id="renew">
+    <div class="wrap grid">
+      <div class="reveal">
+        <div class="eyebrow label">02 — The questions you ask yourself</div>
+        <h2 class="heavy">The Personal Offsite.</h2>
+        <div class="pills label"><span>Half day</span><span>In person</span></div>
+        <a class="companion label" href="#books">Companion book: Renew Your Leadership →</a>
+      </div>
+      <div class="body reveal">
+        <p class="lede">You can’t continually give your best to your leadership without occasionally stepping away from it.</p>
+        <p>That’s the power and potential of a personal offsite.</p>
+        <div class="youll label">In this half-day learning experience, you’ll</div>
+        <ul class="dash-list">
+          <li>learn to use a practical template that inspires deep thinking</li>
+          <li>practise a simple yet powerful tool to quiet your mind and foster imaginative thinking</li>
+          <li>refine your visions of your personal leadership and your personal life</li>
+        </ul>
+        <p class="stack">
+          <span>Not because something is wrong.</span>
+          <span>Not because you need to work harder.</span>
+          <span>But because you deserve the opportunity to reconsider <strong>what matters most</strong>, what deserves your best, and what kind of future you want to create.</span>
+        </p>
+        <p class="closer">Expect to return to work more focused, more inspired, and more prepared to show up in a way that reflects your highest potential.</p>
+        <a class="btn dark label cta" href="#contact">Book a personal offsite</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACHING -->
+  <section class="coaching" id="coaching">
+    <div class="wrap grid">
+      <div class="reveal">
+        <div class="eyebrow label">03 — The questions we ask you</div>
+        <h2 class="heavy">Executive Coaching.</h2>
+      </div>
+      <div class="reveal">
+        <p class="lede">Our coaching conversations begin with what matters most to you.</p>
+        <ul class="perhaps">
+          <li>Perhaps you’re facing a consequential decision.</li>
+          <li>Navigating a challenging relationship.</li>
+          <li>Reconsidering your priorities.</li>
+          <li>Preparing for an important moment in your leadership.</li>
+          <li>Or simply sensing that there’s more you could bring to your work and your life.</li>
+        </ul>
+        <p>Whatever the challenge, the purpose isn’t to provide you with answers. It’s to help you discover insights, perspectives, and possibilities that might otherwise remain unexplored.</p>
+        <p>Our approach is personal, confidential, and responsive to your circumstances. No prescribed agenda. No unnecessary complexity.</p>
+        <p class="finale">Nothing more, and nothing less, than the opportunity to speak openly, think deeply, see more clearly, and move forward with <strong>greater conviction.</strong></p>
+        <a class="btn label cta" href="#contact">Start a coaching conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="voices on-light" id="voices">
+    <div class="wrap">
+      <div class="eyebrow label reveal">What leaders say</div>
+      <div class="quotes">
+        <figure class="quote reveal">
+          <span class="mark heavy" aria-hidden="true">“</span>
+          <blockquote>Kent’s ideas about coaching helped me help players win three Stanley Cups. If you want to know the secrets of getting your message translated into peak performance, read Evocative Leadership.</blockquote>
+          <figcaption><span class="name heavy">Dave Lewis</span><span class="label">20-year veteran NHL coach</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <span class="mark heavy" aria-hidden="true">“</span>
+          <blockquote>For over a decade, I’ve witnessed Kent’s coaching program help experienced managers from all over the world improve their one-to-one leadership.</blockquote>
+          <figcaption><span class="name heavy">Flavio Gabossi</span><span class="label">Program Director, Training for International Operations — Stockholm School of Economics</span></figcaption>
+        </figure>
+        <figure class="quote reveal">
+          <span class="mark heavy" aria-hidden="true">“</span>
+          <blockquote>The principles of evocative leadership were instrumental in attaining the peak performance that led to our delivery of flawless telecommunication services for the 2010 Olympic Games in Vancouver.</blockquote>
+          <figcaption><span class="name heavy">Justin Webb</span><span class="label">Vice President, Western Region — Bell Business Markets</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about on-light" id="about">
+    <div class="wrap">
+      <div class="eyebrow label reveal">About</div>
+      <div class="people">
+        <article class="person reveal">
+          <div class="who">
+            <img class="portrait" src="images/kent-osborne.jpg" width="480" height="480" alt="Kent Osborne">
+            <div>
+              <h3 class="heavy">Kent Osborne</h3>
+            </div>
+          </div>
+          <p><span class="hl">Kent has a professional lifetime of experience in peak performance coaching. He has worked in the NHL, coached executives in multiple industries, and taught the principles of Evocative Leadership in over 30 countries.</span></p>
+        </article>
+        <article class="person reveal">
+          <div class="who">
+            <img class="portrait" src="images/tori-osborne.jpg" width="480" height="480" alt="Tori Osborne">
+            <div>
+              <h3 class="heavy">Tori Osborne</h3>
+            </div>
+          </div>
+          <p><span class="hl">Tori has studied leadership and performance for as long as she can remember. From leading teams at lululemon, to serving as COO of a tech company, she has built training programs and coached leaders on performance, behaviour, and the beliefs that drive both.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker display reveal">The best conversations start with a <strong>good question.</strong></p>
+      <p class="wordmark heavy reveal">Let’s talk.</p>
+      <a class="btn label reveal" href="mailto:hello@evocativeleadership.ca">Get in touch</a>
+      <p class="email reveal">hello@evocativeleadership.ca</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="in label">
+    <span>© <span id="yr">2026</span> Evocative Leadership</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  const header=document.querySelector('header');
+  addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>8),{passive:true});
+  const btn=document.querySelector('.menu-btn'),links=document.getElementById('links');
+  btn.addEventListener('click',()=>{const o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu';});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');btn.setAttribute('aria-expanded',false);btn.textContent='Menu';}));
+  // Book buttons: point href at the book's store page when it's available; external links open in a new tab
+  // Notify-me form. At launch, set data-endpoint on the form to the email service's form URL
+  // (e.g. Formspree, MailerLite, Kit). Until then it falls back to an email to the inbox below.
+  document.querySelectorAll('form.notify').forEach(f=>{
+    const msg=f.querySelector('.notify-msg'), input=f.querySelector('input[type=email]');
+    f.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!input.checkValidity()){msg.textContent='Please enter a valid email address.';input.focus();return;}
+      const ep=f.dataset.endpoint;
+      if(ep){
+        try{
+          const r=await fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+          if(!r.ok) throw 0;
+          f.querySelector('.notify-row').remove(); msg.textContent='Thanks! We’ll let you know when Renew Your Leadership arrives.';
+        }catch(_){msg.textContent='Something went wrong. Please email hello@evocativeleadership.ca instead.';}
+      }else{
+        msg.innerHTML='Sign-ups open soon. In the meantime, <a href="mailto:hello@evocativeleadership.ca?subject=Notify%20me%3A%20Renew%20Your%20Leadership&body='+encodeURIComponent(input.value)+'">email us</a> and we’ll add you to the list.';
+      }
+    });
+  });
+  // Buy buttons: set each href to the book's store page. Until then a click does nothing.
+  document.querySelectorAll('[data-book]').forEach(a=>{const h=a.getAttribute('href');if(h==='#'){a.addEventListener('click',e=>e.preventDefault());}else{a.target='_blank';a.rel='noopener';}});
+  const navMap={};links.querySelectorAll('a').forEach(a=>navMap[a.getAttribute('href').slice(1)]=a);
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){Object.values(navMap).forEach(a=>a.classList.remove('active'));const k=(e.target.id==='seminar'||e.target.id==='renew')?'services':e.target.id;navMap[k]&&navMap[k].classList.add('active');}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['services','seminar','renew',...Object.keys(navMap)].forEach(id=>{const el=document.getElementById(id);el&&spy.observe(el);});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
