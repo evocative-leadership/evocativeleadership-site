@@ -41,9 +41,21 @@
   .track p{font-size:17px;margin:-4px 0 14px}
   audio{width:100%;display:block;border-radius:99px}
   .soon{font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);background:var(--paper);border-radius:99px;padding:14px 20px}
+  .soon-box{margin-top:clamp(36px,5vw,56px);border-top:1px solid var(--ink);padding-top:28px;max-width:560px}
+  .soon-tag{display:inline-block;background:var(--ink);color:var(--cream);border-radius:99px;padding:7px 14px;font-size:12px}
+  .soon-box > p{font-size:clamp(18px,1.5vw,21px);margin:18px 0 22px}
+  .notify-row{display:flex;gap:8px}
+  .notify input[type=email]{flex:1;min-width:0;font:inherit;font-size:17px;padding:14px 16px;border:1px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+  .notify input[type=email]:focus{outline:2px solid var(--ink);outline-offset:2px}
+  .btn{flex:none;border:0;cursor:pointer;background:var(--lime);color:var(--ink);border-radius:12px;padding:16px 24px;transition:transform .25s}
+  .btn:hover{transform:translateY(-2px)}
+  .notify-msg{font-size:16px;margin-top:12px;min-height:1.4em}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   footer{padding:24px var(--pad);border-top:1px solid rgba(30,35,31,.25);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{text-decoration:none}
   @media (max-width:760px){
+    .notify-row{flex-direction:column}
+    .btn{align-self:flex-start}
     .wrap{grid-template-columns:1fr}
     .cover{max-width:200px}
   }
@@ -60,25 +72,27 @@
     <div>
       <div class="eyebrow label">Renew Your Leadership · Companion audio</div>
       <h1>Your guided <strong>visualization.</strong></h1>
-      <p class="intro">These recordings accompany the visualization in Renew Your Leadership. Find a quiet place, settle in, and press play when you’re ready.</p>
+      <p class="intro">Companion recordings for the visualization in Renew Your Leadership. When you listen, find a quiet place and settle in.</p>
       <ul class="tips label">
         <li>Use headphones</li>
         <li>Find a quiet space</li>
         <li>Sit comfortably</li>
       </ul>
 
-      <!-- To add a recording: put the .mp3 in /renew/audio/ and replace the "soon" div with:
-           <audio controls preload="none" src="audio/FILENAME.mp3"></audio> -->
-      <ol class="tracks">
-        <li class="track">
-          <div class="row"><h2>[Recording 1 title]</h2><span class="len label">[length]</span></div>
-          <div class="soon">Recording coming soon</div>
-        </li>
-        <li class="track">
-          <div class="row"><h2>[Recording 2 title]</h2><span class="len label">[length]</span></div>
-          <div class="soon">Recording coming soon</div>
-        </li>
-      </ol>
+      <!-- When the recordings are ready, replace this block with an <ol class="tracks"> list of <audio controls preload="none" src="audio/FILE.mp3"> players. -->
+      <div class="soon-box">
+        <div class="label soon-tag">Coming soon</div>
+        <p>The guided visualization recordings are on their way. Leave your email and we’ll let you know the moment they’re ready.</p>
+        <form class="notify" data-endpoint="" novalidate>
+          <div class="notify-row">
+            <label class="sr-only" for="notify-email">Email address</label>
+            <input id="notify-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+            <input type="hidden" name="list" value="Renew audio recordings">
+            <button class="btn label" type="submit">Notify me</button>
+          </div>
+          <p class="notify-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </div>
 </main>
@@ -88,6 +102,24 @@
   <a href="/">evocativeleadership.ca</a>
 </footer>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+// Notify form: set data-endpoint to the Formspree form URL. Until then it falls back to an email.
+document.querySelectorAll('form.notify').forEach(f=>{
+  const msg=f.querySelector('.notify-msg'), input=f.querySelector('input[type=email]');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!input.checkValidity()){msg.textContent='Please enter a valid email address.';input.focus();return;}
+    const ep=f.dataset.endpoint;
+    if(ep){
+      try{const r=await fetch(ep,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw 0;
+        f.querySelector('.notify-row').remove();msg.textContent='Thanks! We’ll email you when the recordings are ready.';}
+      catch(_){msg.textContent='Something went wrong. Please email hello@evocativeleadership.ca instead.';}
+    }else{
+      msg.innerHTML='Sign-ups open soon. In the meantime, <a href="mailto:hello@evocativeleadership.ca?subject=Notify%20me%3A%20Renew%20audio&body='+encodeURIComponent(input.value)+'">email us</a> and we’ll add you to the list.';
+    }
+  });
+});
+</script>
 </body>
 </html>
